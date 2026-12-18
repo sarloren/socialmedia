@@ -13,8 +13,10 @@
 .svc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px; }
 .svc-grid.planos-g { grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
 @media (min-width:640px) { .svc-grid, .svc-grid.planos-g { grid-template-columns:repeat(var(--c,3),1fr); } }
-.svc { position:relative; height:140px; border:var(--line) solid var(--ink); border-radius:18px; background:var(--white); overflow:hidden; padding:0; text-align:left; font:inherit; color:inherit; cursor:pointer; transition:transform .2s cubic-bezier(.2,1.6,.4,1); }
-.svc.g { height:236px; }
+.svc { position:relative; height:176px; border:var(--line) solid var(--ink); border-radius:18px; background:var(--white); overflow:hidden; padding:0; text-align:left; font:inherit; color:inherit; cursor:pointer; transition:transform .2s cubic-bezier(.2,1.6,.4,1); }
+.svc.g { height:300px; }
+.svc .v .cta { align-self:flex-start; margin-top:4px; font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.04em; text-decoration:none; background:var(--butter); color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:7px 14px; }
+.svc .v .cta:hover { background:var(--butter-light); }
 .svc:hover { transform:rotate(-.8deg) scale(1.015); }
 .svc .f { position:absolute; inset:0; padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
 .svc .f h3 { font-size:26px; line-height:.95; }
@@ -33,6 +35,7 @@
 .svc .v ul li::before { content:"⭐ "; font-size:10px; }
 .svc .v .fora { opacity:.75; font-size:12.5px; }
 .nav-i { display:flex; gap:14px; flex-wrap:wrap; }
+#servicos > p.serif { max-width: none; text-wrap: wrap; }
 </style>
 </head>
 <body>
@@ -249,7 +252,7 @@
       { nome: "Post estático", f: "uma arte com a identidade da sua marca, pra parar o scroll.", v: "R$ 65", d: ["1 post", "até 2 rodadas de ajuste"] },
       { nome: "Carrossel", f: "até 5 lâminas, com copy e design.", v: "R$ 120", d: ["até 5 lâminas", "até 2 rodadas de ajuste"] },
       { nome: "Motion design", f: "a arte em movimento, pra feed e stories.", v: "R$ 150", d: ["1 peça em motion", "até 2 rodadas de ajuste"] },
-      { nome: "Catálogo em PDF", f: "seus produtos ou serviços num PDF bonito de mandar.", v: "R$ 90", d: ["até 10 páginas", "cada página adicional: R$ 5"] },
+      { nome: "Catálogo em PDF", f: "seus produtos ou serviços num PDF bonito de mandar.", v: "R$ 90", d: ["até 5 páginas", "cada página adicional: R$ 5"] },
       { nome: "Branding", f: "identidade visual do zero.", v: "R$ 990", d: ["logo, paleta e fontes", "mini manual da marca"] },
       { nome: "Rebranding", f: "renova a marca que você já tem.", v: "R$ 1.290", d: ["logo, paleta e fontes renovados", "mini manual da marca"] }
     ]},
@@ -278,7 +281,7 @@
     var grid = el("div", "svc-grid" + (g.g ? " planos-g" : ""));
     (function (n) { grid.style.setProperty("--c", n % 3 === 0 ? 3 : (n % 2 === 0 ? 2 : (n > 3 ? 3 : n))); })(g.itens ? g.itens.length : 3);
     g.itens.forEach(function (s) {
-      var b = el("button", "svc" + (g.g ? " g" : "") + (s.dest ? " dest" : "")); b.type = "button"; b.setAttribute("aria-expanded", "false");
+      var b = el("div", "svc" + (g.g ? " g" : "") + (s.dest ? " dest" : "")); b.setAttribute("role", "button"); b.tabIndex = 0; b.setAttribute("aria-expanded", "false");
       var f = el("span", "f");
       if (s.rot) f.appendChild(el("span", "mono", s.rot));
       f.appendChild(el("h3", "", s.nome)); f.appendChild(el("p", "", s.f)); f.appendChild(el("span", "mono dica", "passa o mouse pro valor"));
@@ -289,12 +292,20 @@
       if (partes.length > 1) { var pm = el("span", "promo"); partes.slice(1).forEach(function (x) { pm.appendChild(el("em", "", x)); }); v.appendChild(pm); }
       var ul = el("ul"); s.d.forEach(function (x) { ul.appendChild(el("li", "", x)); }); v.appendChild(ul);
       if (s.fora) v.appendChild(el("span", "fora", s.fora));
+      var alvo = g.g ? "o plano " + s.nome : (g.t === "pacotes" ? "o pacote " + s.nome : "o serviço " + s.nome);
+      var cta = el("a", "cta", "contratar"); cta.target = "_blank"; cta.rel = "noopener";
+      cta.href = "https://wa.me/5511937799557?text=" + encodeURIComponent("Oii, tudo bem? \u2B50\uFE0F\nTenho interesse em contratar " + alvo + ", podemos conversar?");
+      cta.addEventListener("click", function (ev) { ev.stopPropagation(); });
+      cta.addEventListener("keydown", function (ev) { ev.stopPropagation(); });
+      v.appendChild(cta);
       b.appendChild(f); b.appendChild(v);
-      b.addEventListener("click", function () {
+      function alterna() {
         var on = b.getAttribute("aria-expanded") === "true";
         todos.forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
         b.setAttribute("aria-expanded", on ? "false" : "true");
-      });
+      }
+      b.addEventListener("click", alterna);
+      b.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); alterna(); } });
       todos.push(b); grid.appendChild(b);
     });
     sec.appendChild(grid); box.appendChild(sec);
