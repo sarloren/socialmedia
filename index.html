@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>social media | sarloren</title>
+<meta name="description" content="social media e UGC creator. planos mensais, serviços avulsos e pacotes pra quem tá começando.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.grupo-t { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+.grupo-t h3 { font-size:32px; color:var(--wine); }
+.svc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px; }
+.svc-grid.planos-g { grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+@media (min-width:640px) { .svc-grid, .svc-grid.planos-g { grid-template-columns:repeat(var(--c,3),1fr); } }
+.svc { position:relative; height:140px; border:var(--line) solid var(--ink); border-radius:18px; background:var(--white); overflow:hidden; padding:0; text-align:left; font:inherit; color:inherit; cursor:pointer; transition:transform .2s cubic-bezier(.2,1.6,.4,1); }
+.svc.g { height:236px; }
+.svc:hover { transform:rotate(-.8deg) scale(1.015); }
+.svc .f { position:absolute; inset:0; padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
+.svc .f h3 { font-size:26px; line-height:.95; }
+.svc .f p { font-size:15px; line-height:1.2; }
+.svc .f .mono { color:var(--wine); }
+.svc .f .dica { margin-top:auto; opacity:.6; font-size:11px; }
+.svc.dest { background:var(--butter); }
+.svc .v { position:absolute; inset:0; padding:14px 16px; background:var(--wine); color:var(--butter-light); display:flex; flex-direction:column; justify-content:center; gap:6px; transform:translateY(101%); transition:transform .25s ease; }
+.svc:hover .v, .svc:focus-visible .v, .svc[aria-expanded="true"] .v { transform:none; }
+.svc .v b { font-family:var(--display); font-weight:400; font-size:42px; line-height:.9; color:var(--butter); }
+.svc .v b small { font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.04em; margin-left:4px; }
+.svc .v span { font-size:14px; line-height:1.2; }
+.svc .v .promo { display:flex; flex-wrap:wrap; gap:4px; }
+.svc .v .promo em { font-style:normal; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.03em; line-height:1; background:var(--butter); color:var(--ink); border-radius:999px; padding:4px 8px; white-space:nowrap; }
+.svc .v ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:3px; font-size:14px; line-height:1.15; }
+.svc .v ul li::before { content:"⭐ "; font-size:10px; }
+.svc .v .fora { opacity:.75; font-size:12.5px; }
+.nav-i { display:flex; gap:14px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><polygon id="estrela" points="50,0 59.2,27.8 85.4,14.6 72.2,40.8 100,50 72.2,59.2 85.4,85.4 59.2,72.2 50,100 40.8,72.2 14.6,85.4 27.8,59.2 0,50 27.8,40.8 14.6,14.6 40.8,27.8"/></defs></svg>
+
+<!-- início -->
+<section id="inicio" class="wrap">
+  <div class="topo mono"><a href="https://sarloren.github.io/home/">← @sarloren</a><span class="nav-i"><a href="#servicos">serviços</a><a href="#trabalhos">portfólio</a><a href="#contratar">contato</a></span></div>
+  <div class="hero">
+    <div class="avatar">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#estrela"/></svg>
+      <div class="foto"><img src="foto-perfil.webp" width="1164" height="1600" alt="Lorenna Sergento"></div>
+    </div>
+    <div>
+      <h1>lorenna sergento</h1>
+      <span class="selo">social media &amp; UGC creator</span>
+      <p class="serif">eu penso, crio e edito o conteúdo do seu perfil. tem plano mensal e tem serviço avulso pra quem tá começando ⭐️</p>
+      <div class="btns">
+        <a class="btn v" href="#contratar">quero orçar</a>
+        <a class="btn w" href="#servicos">ver serviços</a>
+        <a class="btn w" href="#trabalhos">ver portfólio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- serviços -->
+<section id="servicos" class="wrap">
+  <div class="mono">social media · passa o mouse (ou toca) pra ver o valor</div>
+  <h2>serviços<em> | planos, avulsos e pacotes</em></h2>
+  <p class="serif">eu penso, crio e edito o conteúdo do perfil inteiro. você escolhe entre plano mensal ou serviço avulso ⭐️</p>
+  <div id="svc-grupos" style="display:flex;flex-direction:column;gap:34px"></div>
+  <p class="nota">cada entrega avulsa inclui até 2 rodadas de ajuste, com o briefing e o material fornecidos por você. o perfil principal já vem no plano, e outros perfis entram como adicional (Polaris + R$ 100, Antares + R$ 150, Sirius + R$ 200 por mês). se nenhum plano encaixa, eu somo os avulsos com 10% de desconto, com mínimo de 3 meses.</p>
+</section>
+<!-- permutas -->
+<section id="permutas" class="wrap">
+  <div class="mono">parte em serviço, parte em pix</div>
+  <h2>permutas e parcerias<em> ⭐️</em></h2>
+  <p class="serif">tem negócio que paga uma parte do plano em serviço ou produto e o resto em dinheiro. quanto maior o plano, maior a parte que pode entrar na troca.</p>
+  <div class="cards">
+    <article class="card"><span class="mono">Polaris</span><h3>20% em troca</h3><p>R$ 180 em serviço ou produto e R$ 720 em pix, por mês.</p></article>
+    <article class="card y"><span class="mono">Antares</span><h3>30% em troca</h3><p>R$ 450 em serviço ou produto e R$ 1.050 em pix, por mês.</p></article>
+    <article class="card w"><span class="mono">Sirius</span><h3>40% em troca</h3><p>R$ 800 em serviço ou produto e R$ 1.200 em pix, por mês.</p></article>
+  </div>
+  <p class="nota">a permuta vale para os planos mensais, calculada sobre o valor cheio. nos serviços avulsos ela é combinada caso a caso, mediante negociação. a troca conta como pagamento, e cada lado emite a nota do próprio serviço pelo valor combinado. o crédito em serviço vale por 12 meses.</p>
+  <a class="btn v" href="https://wa.me/5511937799557?text=oi%2C%20lorenna!%20quero%20propor%20uma%20permuta." target="_blank" rel="noopener">propor uma permuta</a>
+</section>
+<!-- como funciona -->
+<section id="como" class="wrap">
+  <div class="mono">como funciona</div>
+  <h2>como eu trabalho<em> ⭐️</em></h2>
+  <div class="passos">
+    <div class="passo"><span class="n">01</span><strong>briefing</strong><p>você me conta o mês e o que quer lançar.</p></div>
+    <div class="passo"><span class="n">02</span><strong>gravação</strong><p>1 ou 2 dias seus pra gravar, com o roteiro que eu deixo pronto.</p></div>
+    <div class="passo"><span class="n">03</span><strong>entrega</strong><p>eu entrego pronto pra publicar, com até 2 rodadas de ajuste.</p></div>
+    <div class="passo"><span class="n">04</span><strong>relatório</strong><p>no fim do mês eu mostro o que funcionou e o que muda.</p></div>
+  </div>
+  <details>
+    <summary>condições dos planos mensais</summary>
+    <ul>
+      <li>fidelidade de 3 meses. pra sair, você me avisa com 30 dias de antecedência.</li>
+      <li>pagamento por pix ou parcelado por link. a 1ª mensalidade vence na assinatura do contrato e as próximas, todo dia 5.</li>
+      <li>prazo de entrega: Polaris em 7 dias, Antares em 10 e Sirius em 15, contando do briefing e do material que você me envia.</li>
+      <li>captação presencial e tudo que sair do escopo do plano é cobrado à parte.</li>
+      <li>a proposta vale por 15 dias a partir do envio.</li>
+      <li>permuta: nos planos, de 20% (Polaris) a 40% (Sirius) do valor em troca e o resto em pix. nos avulsos, mediante negociação. o que entra na troca a gente combina antes de fechar.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- portfólio -->
+<section id="trabalhos" class="wrap">
+  <div class="mono"><span>trabalhos publicados</span> · <span id="total"></span></div>
+  <h2>o que já foi pro ar<em> ⭐️</em></h2>
+  <p class="serif">cada capa abre a publicação no instagram do perfil, dos mais recentes aos mais antigos.</p>
+  <p class="mono">última atualização: 15/11/2026</p>
+  <div class="chips" id="chips" role="group" aria-label="filtrar por perfil"></div>
+  <div id="perfis" style="display:flex;flex-direction:column;gap:26px"></div>
+</section>
+
+<!-- contratar -->
+<section id="contratar" class="wrap">
+  <div class="mono">quer trabalhar comigo</div>
+  <h2>bora começar?<em> ⭐️</em></h2>
+  <p class="serif">me conta o que você precisa em 3 passos rápidos, e eu respondo pelo whatsapp.</p>
+  <form class="form" id="briefing" autocomplete="off" novalidate>
+    <div class="etapas mono"><span class="on" data-e="1">1 você</span><span data-e="2">2 o que precisa</span><span data-e="3">3 detalhes</span></div>
+
+    <div data-passo="1" style="display:flex;flex-direction:column;gap:14px">
+      <label>seu nome<input type="text" id="f-nome" autocomplete="name"></label>
+      <label>whatsapp<input type="tel" id="f-whats" autocomplete="tel" inputmode="tel"></label>
+      <label>instagram ou site (opcional)<input type="text" id="f-insta"></label>
+      <label>você é
+        <select id="f-tipo"><option>marca pessoal</option><option>profissional liberal</option><option>empresa pequena</option><option>empresa média ou grande</option><option>agência ou parceiro</option><option>outro</option></select>
+      </label>
+      <label>ramo de atuação<input type="text" id="f-ramo"></label>
+    </div>
+
+    <div data-passo="2" hidden>
+      <label style="margin-bottom:8px">o que você precisa? (pode marcar mais de um)</label>
+      <div class="checks" id="checks"></div>
+    </div>
+
+    <div data-passo="3" hidden style="display:flex;flex-direction:column;gap:14px">
+      <label>conta mais<textarea id="f-det" placeholder="objetivo, prazo, o que você já tem pronto, tudo que ajudar"></textarea></label>
+      <label>quanto você pensa em investir? (opcional)<input type="text" id="f-orc"></label>
+    </div>
+
+    <p class="erro" id="erro" role="status"></p>
+    <div class="acoes">
+      <button class="btn w" type="button" id="voltar" hidden>voltar</button>
+      <button class="btn v" type="button" id="avancar">continuar →</button>
+    </div>
+  </form>
+</section>
+
+<p class="rodape mono">@sarloren</p>
+
+<script>
+(function () {
+  "use strict";
+  var WHATS = "5511937799557";
+  var POSTS = "atrium.med p DfuupyAiUmI,ayreseco r DfsgtTPorcz,sarloren r Dfr9zTRBwDf,atrium.med r Dfr7g0QgsZa,atrium.med p DfpU-O0oEiw,atrium.med p Dfm6FSQo5Ud,dav.ayres p DflNiSnmGGw,ocaiovicente r DfaW7tlxDRp,gabrielronatty p DfXOyycHDXb,gabrielronatty p DfVZI5Mn8CQ,sarloren r DfUqi_xvBWJ,dav.ayres r DfSsglpDlR8,ocaiovicente r DfKixXkRZ9g,objetivoprime r DfKPjMVOwFO,bygabsnails p DfIgunggdvd,atrium.med p DfIEN02CSAS,atrium.med p DfIEE0KJxGf,atrium.med p DfICvu6Cdqb,ayreseco r DfH2jK6Ru8i,ocaiovicente r DfHiERFBnkR,ocaiovicente r DfGVagRx1WK,ocaiovicente r DfFdr0MR-wx,dav.ayres p DfDvzXEkSxp,sarloren r DfAe3D0uz3V,gabrielronatty r De2nvjOuJaa,sarloren r De2EftJhFWi,gabrielronatty p DesbTGECQGH,mestrapedagogia p DemRwpOHHG3,mestrapedagogia p DemRXnJnCmx,mestrapedagogia p DemRNd3HLI2,mestrapedagogia p DemQ8DuHOD_,mestrapedagogia p DemQxlWnL8X,mestrapedagogia p DemQjqbHBE1,gabrielronatty p Dej3ygTEdIz,dav.ayres p DeSzVP9xana,gabrielronatty p DeSx7yrkYpg,dav.ayres p DePUNlWERI0,gabrielronatty r DeNxV67s27x,objetivoprime p DeMyyYnlC87,gabrielronatty p DeJhSXskTvf,gabrielronatty r DeAbbNtvTzl,sarloren r Dd5T6qjtiP8,dav.ayres r Dd4nL0NPtz0,dav.ayres r Dd1Z2m7x4mn,gabrielronatty p DdclqMQndDL,ayreseco r DdZ9iEZx8_q,gabrielronatty r DdZsBCDPDhO,gabrielronatty r DdXcWDYPxfW,gabrielronatty p DdSCz0PHdDB,gabrielronatty r DdMuzK3v6_L,sarloren r DdHdszBsnsg,zeppiniecoflex p DW6CSkbFmOq,hydrozglobal p DWQ1lxiD1eP,hydrozglobal p DWMAlnTACTt,zeppiniecoflex p DWMAiIhCD9c,unikapbrasil p DWD9krAD329,hydrozglobal p DVf8u1QFmqU,zeppiniecoflex p DVQfeemElq_,hydrozglobal p DVQfYQYEhU8,unikapbrasil p DU-ioWiErRf,hydrozglobal p DU-h1Rsk3ki,unikapbrasil p DUYYA9ekoKx,zeppiniecoflex p DUYX4xpkphN,hydrozglobal p DUTG9Pzknwv,unikapbrasil p DUTG2d-EpyQ,zeppiniecoflex p DUFyjYODY5y,hydrozglobal p DUFyiDRDZEd,unikapbrasil p DUA7l5HEnpz,zeppiniecoflex p DTdIT4xEhKr,hydrozglobal p DSCd-oKjGCI,zeppiniecoflex p DR5Be33EvrG,unikapbrasil p DR5A2bskm9L,zeppiniecoflex p DRmJOIwk3ea,zeppiniecoflex p DRjkbg4DKyJ,hydrozglobal p DRg_o89DJdx,zeppiniecoflex p DRg_o8QAhDQ,hydrozglobal p DRedsUxAewh,unikapbrasil p DQKHoZqj6TR,zeppiniecoflex r DQCk1wOkXLp,zeppiniecoflex p DP7LdAVDIVb,zeppiniecoflex r DP6kZCgFMd-,zeppiniecoflex p DP2FCliD28Y,sunnyhub.energia p DIKU0GPs2_D,sunnyhub.energia p DF5uFRiRhHJ,sunnyhub.energia r DDNqPYXRMQ8,tininho.store1 r DAd9_trvBvF,tininho.store1 r C_eCKCMyI_x,tininho.store1 r C-LbR8WyoXn,tininho.store1 r C8cwMI-yZAp,tininho.store1 r C7rhv05uJHx,tininho.store1 r C7UvKSlSZr7,tininho.store1 r C7PsXwGh3rU,tininho.store1 r C7FMYyyv4Wf,tininho.store1 r C7CZ-0VrQwI,tininho.store1 r C54MakXSl3a,tininho.store1 r C5ZKk2nP5Y4,tininho.store1 r C5RrRR4L9Dw,tininho.store1 r C5MbnuBP_DW,tininho.store1 r C4YseHzPly2,tininho.store1 r C4RN7_dPjWR,tininho.store1 r C4Gzvs9SIuJ,tininho.store_02 r C30Xapcg3bt,tininho.store1 r C3AsWg2OifD,tininho.store1 r C1FrWlFPRs8,tininho.store1 r C04rrD_vxkA".split(",").map(function (s) { var a = s.split(" "); return { perfil: a[0], tipo: a[1], id: a[2] }; });
+  var PESSOAL = "sarloren";
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+
+  /* portfólio */
+  document.getElementById("total").textContent = POSTS.length + " publicações";
+  var ordem = [];
+  POSTS.forEach(function (p) { if (ordem.indexOf(p.perfil) < 0 && p.perfil !== PESSOAL) ordem.push(p.perfil); });
+  ordem.push(PESSOAL);
+  var chips = document.getElementById("chips"), box = document.getElementById("perfis");
+  function chip(label, n, key) {
+    var b = el("button", "chip"); b.type = "button"; b.dataset.key = key; b.setAttribute("aria-pressed", key === "todos" ? "true" : "false");
+    b.appendChild(document.createTextNode(label)); b.appendChild(el("b", "", String(n))); chips.appendChild(b);
+  }
+  chip("todos", POSTS.length, "todos");
+  ordem.forEach(function (perfil) {
+    var itens = POSTS.filter(function (p) { return p.perfil === perfil; });
+    if (!itens.length) return;
+    chip("@" + perfil, itens.length, perfil);
+    var sec = el("div", "perfil-bloco"); sec.dataset.perfil = perfil;
+    var h = el("header"), a = el("a", "", "@" + perfil); a.href = "https://www.instagram.com/" + perfil + "/"; a.target = "_blank"; a.rel = "noopener";
+    h.appendChild(a); h.appendChild(el("span", "mono", (perfil === PESSOAL ? "perfil pessoal · " : "") + itens.length + (itens.length === 1 ? " publicação" : " publicações")));
+    sec.appendChild(h);
+    var g = el("div", "posts");
+    itens.forEach(function (p) {
+      var reel = p.tipo === "r", l = el("a", "post");
+      l.href = "https://www.instagram.com/" + perfil + "/" + (reel ? "reel" : "p") + "/" + p.id + "/"; l.target = "_blank"; l.rel = "noopener";
+      l.setAttribute("aria-label", (reel ? "reel" : "post") + " de @" + perfil + " no instagram");
+      var i = el("img"); i.src = "" + p.id + ".jpg"; i.loading = "lazy"; i.alt = (reel ? "capa do reel" : "capa do post") + " de @" + perfil; i.width = 400; i.height = 500;
+      l.appendChild(i); if (reel) l.appendChild(el("span", "t", "reel"));
+      g.appendChild(l);
+    });
+    sec.appendChild(g); box.appendChild(sec);
+  });
+  chips.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".chip"); if (!b) return;
+    [].forEach.call(chips.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+    [].forEach.call(box.children, function (s) { s.hidden = !(b.dataset.key === "todos" || s.dataset.perfil === b.dataset.key); });
+  });
+
+  /* briefing */
+  var SERVICOS = ["plano mensal (Polaris, Antares ou Sirius)", "post estático ou pacote de posts", "carrossel ou pacote de carrosséis", "roteiro de stories para 30 dias", "planejamento de 10 dias", "catálogo em PDF", "edição de vídeo ou reels", "branding ou rebranding", "análise de perfil", "permuta ou parceria", "outra coisa, eu conto nos detalhes"];
+  var checks = document.getElementById("checks");
+  SERVICOS.forEach(function (s) {
+    var l = el("label", "check"), i = el("input"); i.type = "checkbox"; i.value = s;
+    l.appendChild(i); l.appendChild(document.createTextNode(s)); checks.appendChild(l);
+  });
+  var etapa = 1, erro = document.getElementById("erro");
+  var passos = [].slice.call(document.querySelectorAll("[data-passo]"));
+  var marcas = [].slice.call(document.querySelectorAll(".etapas span"));
+  var voltar = document.getElementById("voltar"), avancar = document.getElementById("avancar");
+  function ir(n) {
+    etapa = n; erro.textContent = "";
+    passos.forEach(function (p) { p.hidden = Number(p.dataset.passo) !== n; });
+    marcas.forEach(function (m) { m.classList.toggle("on", Number(m.dataset.e) === n); });
+    voltar.hidden = n === 1; avancar.textContent = n === 3 ? "enviar pelo whatsapp ↗" : "continuar →";
+  }
+  function v(id) { return document.getElementById(id).value.trim(); }
+  avancar.addEventListener("click", function () {
+    if (etapa === 1) {
+      if (!v("f-nome") || !v("f-whats")) { erro.textContent = "preciso do seu nome e do seu whatsapp, amiga 💌"; return; }
+      ir(2);
+    } else if (etapa === 2) {
+      if (!checks.querySelector("input:checked")) { erro.textContent = "marca pelo menos uma opção pra eu entender o que você precisa."; return; }
+      ir(3);
+    } else {
+      var marcados = [].map.call(checks.querySelectorAll("input:checked"), function (i) { return "• " + i.value; }).join("\n");
+      var msg = "oi, lorenna! vim pelo site e quero orçar.\n\n" +
+        "nome: " + v("f-nome") + "\nwhatsapp: " + v("f-whats") +
+        (v("f-insta") ? "\ninstagram/site: " + v("f-insta") : "") +
+        "\nsou: " + document.getElementById("f-tipo").value +
+        (v("f-ramo") ? "\nramo: " + v("f-ramo") : "") +
+        "\n\npreciso de:\n" + marcados +
+        (v("f-det") ? "\n\ndetalhes: " + v("f-det") : "") +
+        (v("f-orc") ? "\ninvestimento: " + v("f-orc") : "");
+      window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    }
+  });
+  voltar.addEventListener("click", function () { ir(etapa - 1); });
+})();
+</script>
+<script>
+(function () {
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  var GRUPOS = [
+    { t: "planos mensais", n: "instagram + tiktok, valor por mês", g: true, itens: [
+      { nome: "Polaris", rot: "camada 1 · direção", f: "a estrela que direciona. eu planejo o mês e escrevo os roteiros, você grava e publica.", v: "R$ 630", un: "/mês · 30% off · de R$ 900 · só 5 vagas", d: ["planejamento mensal e linha editorial", "8 roteiros com legenda", "análise de perfil de bônus no 1º mês", "você grava, edita e publica"], fora: "não inclui edição, arte nem captação presencial." },
+      { nome: "Antares", rot: "camada 2 · direção + edição", dest: true, f: "a estrela memorável. tudo do Polaris e eu edito os reels. o que eu indico.", v: "R$ 1.050", un: "/mês · 30% off · de R$ 1.500 · só 5 vagas", d: ["tudo do Polaris, com 12 roteiros", "briefing mensal e chamada de alinhamento", "12 reels editados, com capas padronizadas", "relatório mensal de bônus", "você grava e envia, eu entrego pronto"], fora: "não inclui arte estática nem captação presencial." },
+      { nome: "Sirius", rot: "camada 3 · direção + edição + design", f: "a estrela mais brilhante. tudo do Antares, mais identidade do feed, posts e carrosséis.", v: "R$ 1.400", un: "/mês · 30% off · de R$ 2.000 · só 5 vagas", d: ["tudo do Antares, com relatório mensal", "branding do feed: identidade, templates e guia", "8 posts e 4 carrosséis, com capas", "1 catálogo em PDF de bônus"], fora: "não inclui captação presencial." }
+    ]},
+    { t: "design", n: "sem mensalidade", itens: [
+      { nome: "Post estático", f: "uma arte com a identidade da sua marca, pra parar o scroll.", v: "R$ 65", d: ["1 post", "até 2 rodadas de ajuste"] },
+      { nome: "Carrossel", f: "até 5 lâminas, com copy e design.", v: "R$ 120", d: ["até 5 lâminas", "até 2 rodadas de ajuste"] },
+      { nome: "Motion design", f: "a arte em movimento, pra feed e stories.", v: "R$ 150", d: ["1 peça em motion", "até 2 rodadas de ajuste"] },
+      { nome: "Catálogo em PDF", f: "seus produtos ou serviços num PDF bonito de mandar.", v: "R$ 90", d: ["até 10 páginas", "cada página adicional: R$ 5"] },
+      { nome: "Branding", f: "identidade visual do zero.", v: "R$ 990", d: ["logo, paleta e fontes", "mini manual da marca"] },
+      { nome: "Rebranding", f: "renova a marca que você já tem.", v: "R$ 1.290", d: ["logo, paleta e fontes renovados", "mini manual da marca"] }
+    ]},
+    { t: "vídeo", n: "sem mensalidade", itens: [
+      { nome: "Edição de vídeo", f: "você grava, eu edito o reels do jeito que prende.", v: "R$ 100", d: ["reels, só edição", "até 2 rodadas de ajuste"] },
+      { nome: "Reels com roteiro", f: "eu escrevo o roteiro e edito o que você gravar.", v: "R$ 160", d: ["roteiro + edição"] },
+      { nome: "Reels completo", f: "roteiro, captação e edição, do começo ao fim.", v: "R$ 300", d: ["roteiro + captação + edição"] }
+    ]},
+    { t: "pacotes", n: "mais em conta", itens: [
+      { nome: "4 posts", f: "um pacote de posts estáticos.", v: "R$ 240", d: ["4 posts", "R$ 60 cada"] },
+      { nome: "8 posts", f: "o pacote maior de posts estáticos.", v: "R$ 460", d: ["8 posts", "R$ 57,50 cada"] },
+      { nome: "3 carrosséis", f: "um pacote de carrosséis.", v: "R$ 330", d: ["3 carrosséis", "R$ 110 cada"] },
+      { nome: "4 reels editados", f: "um pacote de edição de reels.", v: "R$ 380", d: ["4 reels", "R$ 95 cada"] }
+    ]},
+    { t: "estratégia e conteúdo", n: "pra saber o que postar", itens: [
+      { nome: "Roteiro de stories", f: "30 dias de stories, falando direto com a câmera.", v: "R$ 290", d: ["30 dias de roteiro"] },
+      { nome: "Planejamento", f: "10 dias de conteúdo planejados, com ideia, copy e calendário.", v: "R$ 150", d: ["10 dias de conteúdo"] },
+      { nome: "Análise de perfil", f: "o que tá travando no seu perfil e o que muda primeiro.", v: "R$ 150", d: ["análise do perfil", "o que muda primeiro, por escrito"] }
+    ]}
+  ];
+
+  var box = document.getElementById("svc-grupos"), todos = [];
+  GRUPOS.forEach(function (g) {
+    var sec = el("div"), h = el("div", "grupo-t");
+    h.appendChild(el("h3", "", g.t)); h.appendChild(el("span", "mono", g.n)); sec.appendChild(h);
+    var grid = el("div", "svc-grid" + (g.g ? " planos-g" : ""));
+    (function (n) { grid.style.setProperty("--c", n % 3 === 0 ? 3 : (n % 2 === 0 ? 2 : (n > 3 ? 3 : n))); })(g.itens ? g.itens.length : 3);
+    g.itens.forEach(function (s) {
+      var b = el("button", "svc" + (g.g ? " g" : "") + (s.dest ? " dest" : "")); b.type = "button"; b.setAttribute("aria-expanded", "false");
+      var f = el("span", "f");
+      if (s.rot) f.appendChild(el("span", "mono", s.rot));
+      f.appendChild(el("h3", "", s.nome)); f.appendChild(el("p", "", s.f)); f.appendChild(el("span", "mono dica", "passa o mouse pro valor"));
+      var v = el("span", "v"), pr = el("b", "", s.v);
+      var partes = (s.un || "").split(" · ");
+      if (partes[0]) pr.appendChild(el("small", "", partes[0]));
+      v.appendChild(pr);
+      if (partes.length > 1) { var pm = el("span", "promo"); partes.slice(1).forEach(function (x) { pm.appendChild(el("em", "", x)); }); v.appendChild(pm); }
+      var ul = el("ul"); s.d.forEach(function (x) { ul.appendChild(el("li", "", x)); }); v.appendChild(ul);
+      if (s.fora) v.appendChild(el("span", "fora", s.fora));
+      b.appendChild(f); b.appendChild(v);
+      b.addEventListener("click", function () {
+        var on = b.getAttribute("aria-expanded") === "true";
+        todos.forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+        b.setAttribute("aria-expanded", on ? "false" : "true");
+      });
+      todos.push(b); grid.appendChild(b);
+    });
+    sec.appendChild(grid); box.appendChild(sec);
+  });
+})();
+</script>
+</body>
+</html>
